@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | NEEDORA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="header"></header>
+
+<main class="contact-page">
+
+    <!-- HERO -->
+    <section class="contact-hero">
+        <span>WE ARE HERE FOR YOU</span>
+        <h1>Let's Start a <strong>Conversation.</strong></h1>
+        <p>Have a question, suggestion or feedback? We'd love to hear from you.</p>
+        <a href="#contact-main" class="contact-hero-btn">Get in Touch ↓</a>
+        <div class="contact-hero-decoration">✉</div>
+    </section>
+
+    <!-- CONTACT MAIN -->
+    <section class="contact-main" id="contact-main">
+
+        <div class="contact-left">
+
+            <span class="contact-label">CONTACT NEEDORA</span>
+            <h2>We're Just a <span>Message Away.</span></h2>
+            <p class="contact-intro">
+                Your questions and feedback matter to us.
+                Send us a message and let us know how we can help.
+            </p>
+
+            <div class="contact-info-card">
+                <div class="contact-info-icon">✉</div>
+                <div>
+                    <h3>Email Support</h3>
+                    <p>Use our contact form to send an enquiry.</p>
+                </div>
+            </div>
+
+            <div class="contact-info-card">
+                <div class="contact-info-icon">💬</div>
+                <div>
+                    <h3>General Enquiries</h3>
+                    <p>Questions about products or shopping?</p>
+                </div>
+            </div>
+
+            <div class="contact-info-card">
+                <div class="contact-info-icon">🛍️</div>
+                <div>
+                    <h3>Shopping Assistance</h3>
+                    <p>Need help exploring our products? We're listening.</p>
+                </div>
+            </div>
+
+            <div class="contact-note">
+                <span>🧡</span>
+                <p>At NEEDORA, every customer interaction matters.</p>
+            </div>
+
+        </div>
+
+        <!-- FORM -->
+        <div class="contact-form-card">
+            <div class="contact-form-heading">
+                <span>LET'S CONNECT</span>
+                <h2>Send Us a Message</h2>
+                <p>Fill in the details below.</p>
+            </div>
+
+            <form id="needoraContactForm">
+
+                <div class="contact-field-row">
+                    <div class="contact-field">
+                        <label for="contactName">Your Name</label>
+                        <input type="text" id="contactName"
+                            placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="contact-field">
+                        <label for="contactEmail">Email Address</label>
+                        <input type="email" id="contactEmail"
+                            placeholder="Enter your email" required>
+                    </div>
+                </div>
+
+                <div class="contact-field">
+                    <label for="contactSubject">Subject</label>
+                    <select id="contactSubject" required>
+                        <option value="">Select enquiry type</option>
+                        <option>Product Enquiry</option>
+                        <option>Order Related</option>
+                        <option>Payment Related</option>
+                        <option>Feedback</option>
+                        <option>General Enquiry</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="contact-field">
+                    <label for="contactMessage">Your Message</label>
+                    <textarea id="contactMessage"
+                        rows="5"
+                        placeholder="Write your message here..."
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="contact-submit-btn">
+                    Send Message <span>→</span>
+                </button>
+
+                <p id="contactSuccess" class="contact-success"
+                    role="status" aria-live="polite"></p>
+
+                <p class="contact-privacy">
+                    🔒 Your information is used for this demo enquiry only.
+                </p>
+
+            </form>
+        </div>
+
+    </section>
+
+    <!-- SUPPORT BANNER -->
+    <section class="contact-support-banner">
+        <div>
+            <span>NEED HELP?</span>
+            <h2>We're Happy to Hear From You.</h2>
+            <p>Explore our products or send us your questions.</p>
+        </div>
+        <a href="products.html">Explore Products →</a>
+    </section>
+
+    <!-- FAQ -->
+    <section class="contact-faq">
+        <div class="contact-section-heading">
+            <span>QUICK ANSWERS</span>
+            <h2>Frequently Asked Questions</h2>
+            <p>Some helpful information about shopping with NEEDORA.</p>
+        </div>
+
+        <div class="contact-faq-list">
+            <details>
+                <summary>How can I contact NEEDORA?</summary>
+                <p>You can use the contact form above to submit your enquiry.</p>
+            </details>
+
+            <details>
+                <summary>Where can I explore products?</summary>
+                <p>Visit the Shop page to browse products and available categories.</p>
+            </details>
+
+            <details>
+                <summary>How can I check my orders?</summary>
+                <p>Open the Orders page from the website navigation.</p>
+            </details>
+
+            <details>
+                <summary>Can I share feedback?</summary>
+                <p>Yes! Select Feedback in the contact form and share your suggestions.</p>
+            </details>
+        </div>
+    </section>
+
+</main>
+
+<footer id="footer"></footer>
+
+<script src="common.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("needoraContactForm");
+    const success = document.getElementById("contactSuccess");
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const enquiry = {
+            name: document.getElementById("contactName").value.trim(),
+            email: document.getElementById("contactEmail").value.trim(),
+            subject: document.getElementById("contactSubject").value,
+            message: document.getElementById("contactMessage").value.trim(),
+            date: new Date().toLocaleString()
+        };
+
+        if (!enquiry.name || !enquiry.email ||
+            !enquiry.subject || !enquiry.message) {
+            success.textContent = "Please complete all fields.";
+            return;
+        }
+
+        try {
+            const enquiries = JSON.parse(
+                localStorage.getItem("needoraEnquiries") || "[]"
+            );
+
+            enquiries.push(enquiry);
+            localStorage.setItem(
+                "needoraEnquiries",
+                JSON.stringify(enquiries)
+            );
+
+            success.textContent =
+                "Thank you! Your demo enquiry has been saved successfully.";
+
+            form.reset();
+
+        } catch (error) {
+            success.textContent =
+                "Unable to save your enquiry. Please try again.";
+        }
+    });
+});
+</script>
+
+</body>
+</html>

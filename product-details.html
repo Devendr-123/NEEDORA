@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEEDORA | Product Details</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="header"></header>
+<main class="container">
+<div id="details" class="grid-two"></div>
+</main>
+<div id="footer"></div>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+const id = Number(new URLSearchParams(location.search).get("id"));
+const custom = JSON.parse(localStorage.getItem("needoraCustomProducts") || "[]");
+const p = [...products,...custom].find(x => x.id === id);
+document.getElementById("details").innerHTML = p ? `
+  <img src="${p.image}" style="width:100%;border-radius:15px" alt="${p.name}">
+  <div>
+    <small>${p.category}</small>
+    <h1>${p.name}</h1>
+    <h2 class="price">₹${p.price}</h2>
+    <p>Quality product from NEEDORA collection.</p><br>
+    <button class="btn" onclick="addToCart(${p.id})">Add to Cart</button>
+    <a href="cart.html" class="btn">View Cart</a>
+  </div>
+` : "<h2>Product not found.</h2>";
+</script>
+</body>
+</html>

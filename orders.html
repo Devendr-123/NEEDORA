@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | NEEDORA</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="header"></header>
+
+<main class="orders-page">
+
+    <!-- HERO -->
+    <section class="orders-hero">
+        <div>
+            <span class="orders-eyebrow">YOUR SHOPPING JOURNEY</span>
+            <h1>My <strong>Orders</strong></h1>
+            <p>Track your purchases and explore your order history.</p>
+        </div>
+        <div class="orders-hero-icon">📦</div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section class="orders-dashboard">
+
+        <div class="orders-welcome">
+            <div>
+                <span>WELCOME BACK</span>
+                <h2 id="ordersCustomerName">Your Orders</h2>
+                <p>Here is an overview of your shopping activity.</p>
+            </div>
+            <a href="products.html" class="orders-shop-btn">
+                Continue Shopping →
+            </a>
+        </div>
+
+        <!-- SUMMARY CARDS -->
+        <div class="orders-stats">
+            <article class="orders-stat-card">
+                <div class="orders-stat-icon">🛍️</div>
+                <span>Total Orders</span>
+                <h3 id="totalOrders">0</h3>
+            </article>
+
+            <article class="orders-stat-card">
+                <div class="orders-stat-icon">⏳</div>
+                <span>Pending</span>
+                <h3 id="pendingOrders">0</h3>
+            </article>
+
+            <article class="orders-stat-card">
+                <div class="orders-stat-icon">🚚</div>
+                <span>In Progress</span>
+                <h3 id="progressOrders">0</h3>
+            </article>
+
+            <article class="orders-stat-card">
+                <div class="orders-stat-icon">✅</div>
+                <span>Delivered</span>
+                <h3 id="deliveredOrders">0</h3>
+            </article>
+        </div>
+
+        <!-- ORDER HISTORY -->
+        <div class="orders-section-heading">
+            <div>
+                <span>YOUR PURCHASES</span>
+                <h2>Order History</h2>
+            </div>
+            <a href="products.html">Explore More Products →</a>
+        </div>
+
+        <div id="orderList" class="orders-list">
+            <div class="orders-loading">Loading your orders...</div>
+        </div>
+
+    </section>
+
+    <!-- HELP BANNER -->
+    <section class="orders-help">
+        <div class="orders-help-icon">💬</div>
+        <div>
+            <h3>Need help with an order?</h3>
+            <p>Have a question? Get in touch with the NEEDORA team.</p>
+        </div>
+        <a href="contact.html">Contact Us →</a>
+    </section>
+
+</main>
+
+<footer id="footer"></footer>
+
+<script src="common.js"></script>
+<script src="pages.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    try {
+        const user = JSON.parse(
+            localStorage.getItem("needoraCurrentUser") || "null"
+        );
+
+        const allOrders = JSON.parse(
+            localStorage.getItem("needoraOrders") || "[]"
+        );
+
+        const customerName = user && user.name ? user.name : "";
+
+        const customerOrders = customerName
+            ? allOrders.filter(order => order.customer === customerName)
+            : [];
+
+        document.getElementById("ordersCustomerName").textContent =
+            customerName ? customerName : "Welcome, Shopper!";
+
+        document.getElementById("totalOrders").textContent =
+            customerOrders.length;
+
+        document.getElementById("pendingOrders").textContent =
+            customerOrders.filter(order =>
+                ["Order Placed", "Pending"].includes(order.status)
+            ).length;
+
+        document.getElementById("progressOrders").textContent =
+            customerOrders.filter(order =>
+                ["Processing", "Shipped", "Out for Delivery"].includes(order.status)
+            ).length;
+
+        document.getElementById("deliveredOrders").textContent =
+            customerOrders.filter(order =>
+                order.status === "Delivered"
+            ).length;
+
+    } catch (error) {
+        console.error("Unable to load order summary:", error);
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEEDORA | Checkout</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="header"></header>
+
+    <section class="page-banner">
+        <h1>Checkout</h1>
+    </section>
+
+    <main class="container">
+        <form id="checkoutForm" class="form-card">
+
+            <h2>Delivery Details</h2>
+
+            <input id="customerName" type="text"
+                placeholder="Full Name" required>
+
+            <input id="phone" type="tel"
+                placeholder="Mobile Number" maxlength="10" required>
+
+            <textarea id="address"
+                placeholder="Complete Delivery Address" required></textarea>
+
+            <input id="city" type="text"
+                placeholder="City" required>
+
+            <input id="pincode" type="text"
+                placeholder="PIN Code" maxlength="6" required>
+
+            <h3>Payment Method</h3>
+
+            <label>
+                <input type="radio" name="payment"
+                    value="COD" checked>
+                Cash on Delivery
+            </label>
+
+            <h3>Order Total: ₹<span id="checkoutTotal">0</span></h3>
+
+            <button class="btn" type="submit">
+                Place Order
+            </button>
+
+            <p id="checkoutMessage"></p>
+
+        </form>
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="common.js"></script>
+    <script src="pages.js"></script>
+
+</body>
+</html>

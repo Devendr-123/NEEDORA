@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEEDORA | Admin</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="header"></header>
+<section class="page-banner"><h1>Store Management</h1></section>
+<main class="container">
+<div class="info-box">
+<h2>Add Product</h2>
+<form id="adminForm">
+<input id="adminName" placeholder="Product Name" required>
+<input id="adminCategory" placeholder="Category" required>
+<input id="adminPrice" type="number" min="1" placeholder="Price" required>
+<input id="adminImage" type="url" placeholder="Image URL">
+<button class="btn">Add Product</button>
+</form>
+<p id="adminStatus"></p>
+</div>
+<h2 class="heading">Manage Products</h2>
+<div id="adminProductList"></div>
+</main>
+<div id="footer"></div>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>
