@@ -2,67 +2,143 @@
 let mode = "login";
 
 const form = document.getElementById("loginForm");
+const message = document.getElementById("authMessage");
+const nameGroup = document.getElementById("nameGroup");
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const submitBtn = document.getElementById("submitBtn");
+const switchBtn = document.getElementById("switchMode");
 
-document.getElementById("switchMode").onclick = () => {
-  mode = mode === "login" ? "register" : "login";
+function showMessage(text, error = false) {
+  message.textContent = text;
+  message.style.color = error ? "#d93025" : "#24864a";
+}
+
+function setMode(newMode) {
+  mode = newMode;
+
+  const register = mode === "register";
+
+  nameGroup.style.display = register ? "block" : "none";
+  nameInput.required = register;
 
   document.getElementById("formTitle").textContent =
-    mode === "login" ? "Login" : "Create Account";
+    register ? "Create Your Account" : "Welcome Back!";
 
-  document.getElementById("name").style.display =
-    mode === "login" ? "none" : "block";
+  document.getElementById("authSubtitle").textContent =
+    register
+      ? "Join NEEDORA and start exploring."
+      : "Login to continue your shopping journey.";
 
-  document.getElementById("submitBtn").textContent =
-    mode === "login" ? "Login" : "Sign Up";
+  document.getElementById("switchText").textContent =
+    register ? "Already have an account?" : "New to NEEDORA?";
 
-  document.getElementById("switchMode").textContent =
-    mode === "login" ? "Create New Account" : "Already Registered? Login";
-};
+  switchBtn.textContent =
+    register ? "Login to Account" : "Create New Account";
 
-form.onsubmit = (e) => {
+  submitBtn.innerHTML = register
+    ? "Create Account →"
+    : "Login to Account →";
+
+  document.getElementById("loginExtra").style.display =
+    register ? "none" : "flex";
+
+  passwordInput.autocomplete =
+    register ? "new-password" : "current-password";
+
+  showMessage("");
+}
+
+switchBtn.addEventListener("click", () => {
+  setMode(mode === "login" ? "register" : "login");
+});
+
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
 
-  const email = document.getElementById("email").value.trim().toLowerCase();
-  const password = document.getElementById("password").value;
-  const name = document.getElementById("name").value.trim();
+  const email = emailInput.value.trim().toLowerCase();
+  const password = passwordInput.value;
+  const name = nameInput.value.trim();
 
-  let users = JSON.parse(localStorage.getItem("needoraUsers") || "[]");
+  submitBtn.disabled = true;
+  showMessage("Please wait...");
 
-  if (mode === "register") {
-    if (!name) {
-      authMessage.textContent = "Enter your name.";
-      return;
+  try {
+    if (mode === "register") {
+      if (!name) {
+        throw new Error("Please enter your full name.");
+      }
+
+      const result = await auth.createUserWithEmailAndPassword(
+        email,
+        password
+      );
+
+      await result.user.updateProfile({
+        displayName: name
+      });
+
+      showMessage("Account created successfully!");
+
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 1000);
+
+    } else {
+      const persistence =
+        document.getElementById("rememberMe").checked
+          ? firebase.auth.Auth.Persistence.LOCAL
+          : firebase.auth.Auth.Persistence.SESSION;
+
+      await auth.setPersistence(persistence);
+
+      await auth.signInWithEmailAndPassword(email, password);
+
+      showMessage("Login successful!");
+
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 700);
     }
 
-    if (users.some(u => u.email === email)) {
-      authMessage.textContent = "Email already registered.";
-      return;
-    }
+  } catch (error) {
+    const errors = {
+      "auth/email-already-in-use": "This email is already registered.",
+      "auth/invalid-email": "Please enter a valid email address.",
+      "auth/weak-password": "Password must contain at least 6 characters.",
+      "auth/user-not-found": "No account found with this email.",
+      "auth/wrong-password": "Incorrect password.",
+      "auth/invalid-credential": "Incorrect email or password.",
+      "auth/too-many-requests": "Too many attempts. Try again later.",
+      "auth/network-request-failed": "Network error. Check your internet."
+    };
 
-    users.push({name,email,password});
-    localStorage.setItem("needoraUsers", JSON.stringify(users));
-    authMessage.textContent = "Account created. Please login.";
+    showMessage(
+      errors[error.code] || error.message || "Something went wrong.",
+      true
+    );
 
-    mode = "login";
-    form.reset();
-    document.getElementById("formTitle").textContent = "Login";
-    document.getElementById("name").style.display = "none";
-    document.getElementById("submitBtn").textContent = "Login";
-    return;
+  } finally {
+    submitBtn.disabled = false;
   }
+});
 
-  const user = users.find(u => u.email === email && u.password === password);
+// Keep existing NEEDORA pages compatible with Firebase login.
+// Never store passwords in LocalStorage.
+localStorage.removeItem("needoraUsers");
 
-  if (!user) {
-    authMessage.textContent = "Incorrect email or password.";
-    return;
+auth.onAuthStateChanged((user) => {
+  if (user) {
+    localStorage.setItem("needoraCurrentUser", JSON.stringify({
+      name: user.displayName || "",
+      email: user.email || "",
+      uid: user.uid
+    }));
+  } else {
+    localStorage.removeItem("needoraCurrentUser");
   }
+});
 
-  localStorage.setItem("needoraCurrentUser", JSON.stringify({
-    name:user.name,
-    email:user.email
-  }));
-
-  authMessage.textContent = "Login successful!";
-  setTimeout(() => location.href = "index.html", 700);
-};
+// Start in login mode
+setMode("login");
